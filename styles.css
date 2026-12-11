@@ -283,6 +283,13 @@ img{max-width:100%}
 .sq-d{font-size:12px;opacity:.92;margin-top:2px;line-height:1.35}
 .sq-go{margin-left:auto;font-weight:700;font-size:13px;white-space:nowrap}
 
+/* passaggio guidato Speed Queen (modale) */
+.sqstep-badge{width:64px;height:64px;border-radius:18px;margin:4px auto 12px;display:flex;align-items:center;justify-content:center;font-size:30px;background:linear-gradient(135deg,#E5322A,#b91f18);color:#fff}
+.modal .eyebrow.center{display:block;margin-bottom:2px}
+.modal h3.center{margin:0 0 6px}
+.sqstep-lead{font-size:13.5px;line-height:1.55;color:var(--ink);text-align:center;margin:6px 0 18px}
+.modal .btn + .btn{margin-top:10px}
+
 /* ===== CHATBOT ===== */
 .appbar-actions{display:flex;gap:8px;align-items:center}
 #chat-open::after{content:none}

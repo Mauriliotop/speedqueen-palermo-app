@@ -69,6 +69,7 @@ function showGate() {
     const saved = await DB.saveUser(data);
     startApp(saved);
     toast('Benvenuto, ' + saved.nome + '! 👋', 'Profilo creato. Ora hai la tua Fidelity Card.');
+    showSQStep();
   });
 
   $('#open-privacy').addEventListener('click', openPrivacy);
@@ -161,13 +162,8 @@ function macIcon(t) {
 function initMachines() {
   const sqBtn = $('#sq-open');
   if (sqBtn) {
-    const openSQ = () => {
-      const sq = CONFIG.speedQueen;
-      const ios = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
-      window.open(ios ? sq.ios : sq.android, '_blank', 'noopener');
-    };
-    sqBtn.addEventListener('click', openSQ);
-    sqBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSQ(); } });
+    sqBtn.addEventListener('click', openSpeedQueen);
+    sqBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSpeedQueen(); } });
   }
 
   $('#filter').addEventListener('click', (e) => {
@@ -460,11 +456,23 @@ function toast(t, d) {
 }
 function openPrivacy() { $('#privacy-bg').classList.add('show'); }
 function closePrivacy() { $('#privacy-bg').classList.remove('show'); }
+
+// Apre l'app ufficiale Speed Queen sullo store giusto per il dispositivo
+function openSpeedQueen() {
+  const sq = CONFIG.speedQueen;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+  window.open(ios ? sq.ios : sq.android, '_blank', 'noopener');
+}
+function showSQStep() { const el = $('#sqstep-bg'); if (el) el.classList.add('show'); }
+function closeSQStep() { const el = $('#sqstep-bg'); if (el) el.classList.remove('show'); }
 function initMisc() {
   $('#bell').addEventListener('click', () => toast('Notifiche', 'Ti avviseremo qui quando il bucato è pronto.'));
   $('#toast').addEventListener('click', () => $('#toast').classList.remove('show'));
   $('#privacy-close').addEventListener('click', closePrivacy);
   $('#privacy-bg').addEventListener('click', (e) => { if (e.target.id === 'privacy-bg') closePrivacy(); });
+  const sso = $('#sqstep-open'); if (sso) sso.addEventListener('click', () => { openSpeedQueen(); closeSQStep(); });
+  const ssk = $('#sqstep-skip'); if (ssk) ssk.addEventListener('click', closeSQStep);
+  if ($('#sqstep-bg')) $('#sqstep-bg').addEventListener('click', (e) => { if (e.target.id === 'sqstep-bg') closeSQStep(); });
 }
 function clockLoop() {
   const set = () => {
