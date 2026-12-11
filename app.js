@@ -10,7 +10,10 @@ const CONFIG = {
   deliveryWindow: '12:00 - 12:30',  // orario consegne
   maxDistanceKm: 2,          // raggio massimo dalla lavanderia
   // Coordinate lavanderia (Via Sebastiano La Franca 16, Palermo) — DA AFFINARE se serve
-  shop: { lat: 38.10890, lon: 13.36100 },             // quante settimane di prenotazione mostrare
+  shop: { lat: 38.10890, lon: 13.36100 },
+  // Collegamento all'app/portale Speed Queen per lo stato macchine in tempo reale.
+  // >>> SOSTITUIRE con il link esatto dell'app Speed Queen del negozio quando disponibile.
+  speedQueen: { url: 'https://www.speedqueen.com/' },             // quante settimane di prenotazione mostrare
   slogans: [
     'Il tuo bucato. Una cosa in meno.',
     'Lava, asciuga, e torna a vivere.',
@@ -154,6 +157,13 @@ function macIcon(t) {
 }
 
 function initMachines() {
+  const sqBtn = $('#sq-open');
+  if (sqBtn) {
+    const openSQ = () => window.open(CONFIG.speedQueen.url, '_blank', 'noopener');
+    sqBtn.addEventListener('click', openSQ);
+    sqBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSQ(); } });
+  }
+
   $('#filter').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     macFilter = b.dataset.f;
